@@ -25,6 +25,8 @@ from iztro_agents import (
     IztroZiweiModel,
     iztro_hybrid_agent,
     iztro_hybrid_model,
+    iztro_bazi_agent,
+    iztro_bazi_fast_agent,
     iztro_qimen_agent,
     iztro_qimen_fast_agent,
     iztro_qimen_fast_model,
@@ -276,3 +278,8 @@ def test_reexport_identity():
 if __name__ == "__main__":
     import sys
     sys.exit(pytest.main([__file__, "-q"]))
+
+
+def test_bazi_factories_use_public_model_ids():
+    assert iztro_bazi_agent(api_key="k").model.model == "iztro-bazi-v3"
+    assert iztro_bazi_fast_agent(api_key="k").model.model == "iztro-bazi-fast-v3"

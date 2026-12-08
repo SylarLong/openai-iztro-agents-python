@@ -8,12 +8,16 @@ from agents import Agent
 
 from .model import (
     IZTRO_HYBRID_MODEL,
+    IZTRO_BAZI_FAST_MODEL,
     IZTRO_QIMEN_FAST_MODEL,
+    IZTRO_BAZI_MODEL,
     IZTRO_QIMEN_MODEL,
     IZTRO_ZIWEI_FAST_MODEL,
     IZTRO_ZIWEI_MODEL,
     iztro_hybrid_model,
+    iztro_bazi_fast_model,
     iztro_qimen_fast_model,
+    iztro_bazi_model,
     iztro_qimen_model,
     iztro_ziwei_fast_model,
     iztro_ziwei_model,
@@ -57,6 +61,28 @@ def iztro_ziwei_agent(
         name=name,
         instructions=instructions,
         model=iztro_ziwei_model(api_key=api_key, base_url=base_url, model=model_name),
+        tools=list(tools or []),
+        mcp_servers=list(mcp_servers or []),
+        **agent_kwargs,
+    )
+
+
+def iztro_bazi_agent(
+    *,
+    name: str = "Bazi",
+    instructions: str | None = None,
+    tools: list[Any] | None = None,
+    mcp_servers: list[Any] | None = None,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model_name: str = IZTRO_BAZI_MODEL,
+    **agent_kwargs: Any,
+) -> Agent:
+    """Build the Four Pillars agent."""
+    return Agent(
+        name=name,
+        instructions=instructions,
+        model=iztro_bazi_model(api_key=api_key, base_url=base_url, model=model_name),
         tools=list(tools or []),
         mcp_servers=list(mcp_servers or []),
         **agent_kwargs,
@@ -111,6 +137,28 @@ def iztro_ziwei_fast_agent(
         name=name,
         instructions=instructions,
         model=iztro_ziwei_fast_model(api_key=api_key, base_url=base_url, model=model_name),
+        tools=list(tools or []),
+        mcp_servers=list(mcp_servers or []),
+        **agent_kwargs,
+    )
+
+
+def iztro_bazi_fast_agent(
+    *,
+    name: str = "Bazi Fast",
+    instructions: str | None = None,
+    tools: list[Any] | None = None,
+    mcp_servers: list[Any] | None = None,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model_name: str = IZTRO_BAZI_FAST_MODEL,
+    **agent_kwargs: Any,
+) -> Agent:
+    """Build the fast Four Pillars agent."""
+    return Agent(
+        name=name,
+        instructions=instructions,
+        model=iztro_bazi_fast_model(api_key=api_key, base_url=base_url, model=model_name),
         tools=list(tools or []),
         mcp_servers=list(mcp_servers or []),
         **agent_kwargs,

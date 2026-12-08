@@ -61,7 +61,7 @@ asyncio.run(main())
 
 ## Model settings
 
-All four public hosted models use the same supported subset of the native OpenAI Agents SDK
+All six public hosted models use the same supported subset of the native OpenAI Agents SDK
 `ModelSettings`. Deep reasoning and sampling are separate modes:
 
 ```python
@@ -118,6 +118,8 @@ It casts the chart from the question time, so it does **not** need a birth date,
 | `iztro-qimen-v3` | One current event, decision, outcome, and optional timing | The concrete situation and question time |
 | `iztro-ziwei-v3` | Natal profile, compatibility, and longer-term fortune cycles | Birth date, birth time, and gender |
 | `iztro-ziwei-v3-fast` | Faster Ziwei analysis with lower token usage and lower per-request cost; response-compatible with `iztro-ziwei-v3` | Birth date, birth time, and gender |
+| `iztro-bazi-v3` | Four Pillars consultations and follow-up questions about luck cycles | Gregorian birth date, birth hour and gender |
+| `iztro-bazi-fast-v3` | One-off Four Pillars reports covering natal and period readings | Gregorian birth date, birth hour and gender |
 | `iztro-qimen-v3-fast` | Faster Qimen analysis with lower token usage and lower per-request cost; response-compatible with `iztro-qimen-v3` | The concrete situation and question time |
 
 The two `-fast` variants use fewer tokens for faster, lower-cost requests. They
@@ -166,7 +168,7 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-For a strong request, describe the current situation, ask one decision, and say whether you need timing. Put unrelated matters in separate runs so each receives its own chart. See the complete [`12_qimen_decision.py`](./examples/12_qimen_decision.py) example and compare all four public models in the [Models guide](https://api-doc.iztro.com/sdk/models).
+For a strong request, describe the current situation, ask one decision, and say whether you need timing. Put unrelated matters in separate runs so each receives its own chart. See the complete [`12_qimen_decision.py`](./examples/12_qimen_decision.py) example and compare all six public models in the [Models guide](https://api-doc.iztro.com/sdk/models).
 
 Public Iztro calculation names are available through Iztro tool events. Your own function tools, MCP servers, and human-in-the-loop continue to use the normal OpenAI Agents SDK interfaces.
 

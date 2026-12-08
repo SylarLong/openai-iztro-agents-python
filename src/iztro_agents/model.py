@@ -24,9 +24,11 @@ from openai import AsyncOpenAI
 
 DEFAULT_BASE_URL = "https://chat-api.iztro.com"
 IZTRO_ZIWEI_MODEL = "iztro-ziwei-v3"
+IZTRO_BAZI_MODEL = "iztro-bazi-v3"
 IZTRO_QIMEN_MODEL = "iztro-qimen-v3"
 IZTRO_HYBRID_MODEL = "iztro-hybrid-v3"
 IZTRO_ZIWEI_FAST_MODEL = "iztro-ziwei-v3-fast"
+IZTRO_BAZI_FAST_MODEL = "iztro-bazi-fast-v3"
 IZTRO_QIMEN_FAST_MODEL = "iztro-qimen-v3-fast"
 TOOL_EVENT_TYPE = "tool_event"
 
@@ -205,6 +207,16 @@ def iztro_ziwei_model(
     return IztroZiweiModel(model=model, openai_client=client)
 
 
+def iztro_bazi_model(
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str = IZTRO_BAZI_MODEL,
+) -> IztroZiweiModel:
+    """Build the Four Pillars model."""
+    return iztro_ziwei_model(api_key=api_key, base_url=base_url, model=model)
+
+
 def iztro_qimen_model(
     *,
     api_key: str | None = None,
@@ -232,6 +244,16 @@ def iztro_ziwei_fast_model(
     Its public response shape and user-visible information match
     :func:`iztro_ziwei_model`.
     """
+    return iztro_ziwei_model(api_key=api_key, base_url=base_url, model=model)
+
+
+def iztro_bazi_fast_model(
+    *,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str = IZTRO_BAZI_FAST_MODEL,
+) -> IztroZiweiModel:
+    """Build the fast Four Pillars model."""
     return iztro_ziwei_model(api_key=api_key, base_url=base_url, model=model)
 
 
